@@ -383,23 +383,64 @@ Active Directory replication verified using `repadmin /replsummary`.
 
 ## Network Services
 
-- Figure 5 - DNS Configuration
-- Figure 6 - DNS Resolution Testing
-- Figure 7 - DHCP Scope Configuration
-- Figure 8 - DHCP Lease Validation
+### Figure 5 - DNS Forward Lookup Zone
 
-## File Services and Group Policy
+![DNS Forward Lookup Zone](screenshots/05-dns-zone.jpg)
 
-- Figure 9 - File Share Permissions
-- Figure 10 - Access Control Validation
-- Figure 11 - Group Policy Software Deployment
-- Figure 12 - Network Drive Mapping
+Active Directory-integrated DNS configured for the AKAD.local domain, showing host records for systems deployed during the initial on-premises infrastructure implementation.
 
-## Hybrid Identity
+YAHYA-FS1 was introduced later during the Microsoft Entra Cloud Sync integration.
 
-- Figure 13 - Microsoft Entra Cloud Sync Agent
-- Figure 14 - Provisioning Agent Registration
+### Figure 6 - DNS Name Resolution Testing
+
+![DNS Name Resolution Testing](screenshots/06-dns-validation.jpg)
+
+DNS name resolution examined using `nslookup` to test hostname resolution and investigate DNS response timeouts.
+
+### Figure 7 - DHCP Scope Configuration
+
+![DHCP Scope Configuration](screenshots/07-dhcp-scope.jpg)
+
+DHCP scope configured on YAHYA-DC1 to provide dynamic IPv4 addressing to client workstations within the 192.168.1.0/24 network.
+
+### Figure 8 - DHCP Lease Validation
+
+![DHCP Lease Validation](screenshots/08-dhcp-lease.jpg)
+
+DHCP lease assignment verified for YAHYA-CL01, demonstrating automatic IP address allocation from the configured DHCP scope.
+
+## File Services and Access Control
+
+### Figure 9 - Finance Folder NTFS Permissions
+
+![Finance NTFS Permissions](screenshots/09-finance-permissions.jpg)
+
+NTFS permissions configured for the Finance shared folder on YAHYA-DC2.
+
+The DL_Finance security group was used to control access to departmental resources, while administrative accounts retained Full Control.
+
+### Figure 10 - Public Folder NTFS Permissions
+
+![Public NTFS Permissions](screenshots/10-public-permissions.jpg)
+
+NTFS permissions configured for the Public shared folder on YAHYA-DC2.
+
+Authenticated Users were granted Modify permissions, allowing access to shared resources according to the configured access requirements.
+
+Administrative accounts and SYSTEM retained Full Control.
+
+---
+
+## Additional Evidence
+
+The following screenshots will be added in the next stage:
+
+- Figure 11 - Finance Share Access Denied
+- Figure 12 - Firefox Deployment via Group Policy
+- Figure 13 - Network Drive Mapping
+- Figure 14 - Microsoft Entra Cloud Sync Agent
 - Figure 15 - Microsoft Entra Cloud Sync Configuration
+- Figure 16 - Hybrid Identity Synchronization Validation
 
 Screenshots will be organized in the `screenshots/` directory.
 
