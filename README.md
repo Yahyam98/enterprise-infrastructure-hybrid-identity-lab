@@ -357,10 +357,29 @@ The repository will contain selected screenshots demonstrating the configuration
 
 ## Active Directory
 
-- Figure 1 - Active Directory Domain Configuration
-- Figure 2 - Domain Controller Configuration
-- Figure 3 - Active Directory Sites and Services
-- Figure 4 - Active Directory Replication Validation
+### Figure 1 - Active Directory Domain Configuration
+
+screenshots/01-ad-domain.jpg
+
+YAHYA-DC1 configured as the primary domain controller for the AKAD.local domain.
+
+### Figure 2 - Domain Controller Configuration
+
+screenshots/02-domain-controllers.jpg
+
+Deployment of two domain controllers to provide Active Directory services and directory redundancy.
+
+### Figure 3 - Active Directory Sites and Subnets
+
+screenshots/03-ad-sites.jpg
+
+Configuration of Active Directory sites and subnet associations to simulate a multi-site enterprise environment.
+
+### Figure 4 - Active Directory Replication Validation
+
+screenshots/04-ad-replication.jpg
+
+Verification of Active Directory replication between YAHYA-DC1 and YAHYA-DC2 using repadmin.
 
 ## Network Services
 
