@@ -367,19 +367,19 @@ YAHYA-DC1 configured as the primary domain controller for the AKAD.local domain.
 
 screenshots/02-domain-controllers.jpg
 
-Deployment of two domain controllers to provide Active Directory services and directory redundancy.
+Deployment of two domain controllers providing Active Directory services and directory redundancy.
 
 ### Figure 3 - Active Directory Sites and Subnets
 
 screenshots/03-ad-sites.jpg
 
-Configuration of Active Directory sites and subnet associations to simulate a multi-site enterprise environment.
+Configuration of Active Directory sites and subnet associations.
 
 ### Figure 4 - Active Directory Replication Validation
 
 screenshots/04-ad-replication.jpg
 
-Verification of Active Directory replication between YAHYA-DC1 and YAHYA-DC2 using repadmin.
+Active Directory replication verified using repadmin /replsummary.
 
 ## Network Services
 
