@@ -1,2 +1,457 @@
-# enterprise-infrastructure-hybrid-identity-lab
-Windows Server enterprise infrastructure featuring Active Directory, DNS, DHCP, Group Policy, and Microsoft Entra Cloud Sync.
+# Enterprise Infrastructure & Hybrid Identity Lab
+
+## Project Overview
+
+This project demonstrates the design, deployment, administration, and validation of a virtualized Windows Server enterprise infrastructure integrated with Microsoft Entra ID.
+
+The environment was developed using VMware Workstation and the AKAD.local Active Directory domain.
+
+The objective was to simulate an enterprise IT environment and gain practical experience with centralized identity management, network services, access control, Group Policy, system administration, and hybrid identity integration.
+
+The project includes multiple Windows Server systems, domain controllers, a Windows 11 client, and Microsoft Entra Cloud Sync integration.
+
+---
+
+## Technologies Used
+
+### Windows Server & Infrastructure
+- Windows Server
+- Windows Server Core
+- Windows 11
+- VMware Workstation
+- Active Directory Domain Services (AD DS)
+- Active Directory Sites and Services
+- DNS
+- DHCP
+- Group Policy (GPO)
+- File Services
+- NTFS and Share Permissions
+- Active Directory Certificate Services (AD CS)
+- Internet Information Services (IIS)
+
+### Cloud & Identity
+- Microsoft Entra ID
+- Microsoft Entra Cloud Sync
+- Microsoft Entra Provisioning Agent
+- Group Managed Service Account (gMSA)
+- Password Hash Synchronization
+- Hybrid Identity Management
+
+### Administration & Troubleshooting
+- PowerShell
+- Windows Server Manager
+- Active Directory Users and Computers
+- Group Policy Management Console
+- DNS Manager
+- DHCP Manager
+- Microsoft Entra Admin Center
+
+---
+
+## Infrastructure Overview
+
+The environment consists of five virtual machines with different responsibilities.
+
+| System | Primary Role |
+|---|---|
+| YAHYA-DC1 | Primary Domain Controller, DNS and DHCP |
+| YAHYA-DC2 | Additional Domain Controller and DNS |
+| YAHYA-SVRCORE | IIS Web Server |
+| YAHYA-FS1 | Microsoft Entra Cloud Sync Provisioning Agent |
+| YAHYA-CL01 | Windows 11 Domain Client |
+
+### Network Configuration
+
+| Configuration | Value |
+|---|---|
+| Active Directory Domain | AKAD.local |
+| Network Address | 192.168.1.0/24 |
+| Default Gateway | 192.168.1.1 |
+| Primary DNS Server | 192.168.1.5 |
+| Secondary DNS Server | 192.168.1.6 |
+| DHCP Server | YAHYA-DC1 |
+| Virtualization Platform | VMware Workstation |
+
+### Server Addressing
+
+| System | IP Address |
+|---|---|
+| YAHYA-DC1 | 192.168.1.5 |
+| YAHYA-DC2 | 192.168.1.6 |
+| YAHYA-SVRCORE | 192.168.1.10 |
+| YAHYA-CL01 | DHCP |
+
+---
+
+## Infrastructure Architecture
+
+The environment uses an on-premises Active Directory domain with two domain controllers.
+
+YAHYA-DC1 provides Active Directory, DNS, and DHCP services.
+
+YAHYA-DC2 acts as an additional domain controller, providing directory redundancy and DNS services.
+
+YAHYA-SVRCORE hosts the internal IIS web service.
+
+YAHYA-CL01 is used to validate domain services, network configuration, Group Policy, and access permissions.
+
+YAHYA-FS1 hosts the Microsoft Entra Cloud Sync provisioning agent, connecting the on-premises Active Directory environment with Microsoft Entra ID.
+
+An architecture diagram will be added to illustrate the infrastructure and hybrid identity integration.
+
+---
+
+# Implementation
+
+## 1. Active Directory Domain Services
+
+Deployed an Active Directory forest using the AKAD.local domain.
+
+### Configuration
+
+- Installed Active Directory Domain Services.
+- Promoted YAHYA-DC1 as the first domain controller.
+- Added YAHYA-DC2 as an additional domain controller.
+- Configured Active Directory-integrated DNS.
+- Created Organizational Units (OUs).
+- Created departmental user accounts and security groups.
+- Configured Active Directory Sites and Services.
+- Validated replication between domain controllers.
+
+### Validation
+
+Active Directory replication was verified using:
+
+`repadmin /replsummary`
+
+Replication validation showed zero reported failures.
+
+---
+
+## 2. Active Directory Sites and Services
+
+Configured Active Directory Sites and Services to simulate a multi-site enterprise environment.
+
+### Sites
+
+- Stockholm
+- Oslo
+- Bergen
+
+### Configuration
+
+- Created Active Directory sites.
+- Configured site-to-subnet associations.
+- Configured replication-related settings.
+- Verified replication between domain controllers.
+
+This implementation provided practical experience with Active Directory site topology and replication management.
+
+---
+
+## 3. DNS Configuration
+
+Configured DNS services to support domain authentication and hostname resolution.
+
+### Configuration
+
+- Created an Active Directory-integrated forward lookup zone.
+- Configured a reverse lookup zone.
+- Managed DNS host records.
+- Configured DNS server addresses for domain clients.
+
+### Validation
+
+DNS configuration and name resolution were tested using:
+
+`nslookup`
+
+DNS Manager was also used to inspect forward and reverse lookup records.
+
+---
+
+## 4. DHCP Configuration
+
+Deployed DHCP on YAHYA-DC1 to provide automatic IPv4 configuration to client systems.
+
+### Configuration
+
+- Created a DHCP scope.
+- Configured the IPv4 address pool.
+- Configured DHCP scope options.
+- Assigned DNS server addresses.
+- Configured the default gateway and domain name.
+
+### Validation
+
+Verified successful DHCP lease assignment to YAHYA-CL01.
+
+Client configuration was inspected using:
+
+`ipconfig /all`
+
+---
+
+## 5. File Services and Access Control
+
+Created shared folders on YAHYA-DC2 to simulate departmental file storage.
+
+### Shared Resources
+
+- Finance
+- Public
+
+### Configuration
+
+- Created shared folders.
+- Configured NTFS permissions.
+- Configured share permissions.
+- Used Active Directory security groups to manage resource access.
+
+### Validation
+
+Performed client-side access testing to verify:
+
+- Authorized access to the Finance share.
+- Access denial for unauthorized users.
+- Successful access to the Public share.
+
+This demonstrated practical implementation and testing of access permissions.
+
+---
+
+## 6. Group Policy Management
+
+Configured Group Policy Objects to manage workstation settings and user environments.
+
+### Implemented Policies
+
+- Mozilla Firefox software deployment.
+- Public network drive mapping.
+- Finance network drive mapping.
+- Control Panel restrictions.
+- Logon banner configuration.
+- Workstation security settings.
+
+### Validation
+
+Group Policy application was verified using:
+
+`gpresult /r`
+
+Additional validation was performed directly on YAHYA-CL01.
+
+Tests included:
+
+- Verifying Firefox installation.
+- Checking mapped network drives.
+- Confirming workstation restrictions.
+- Verifying the logon banner.
+
+---
+
+## 7. Active Directory Certificate Services
+
+Deployed Active Directory Certificate Services to explore enterprise certificate management.
+
+### Configuration
+
+- Installed Active Directory Certificate Services.
+- Configured an enterprise certification authority.
+- Created and published a certificate template.
+- Issued certificates.
+- Installed and verified a client certificate.
+
+### Validation
+
+Certificate issuance and installation were verified using Windows administrative tools.
+
+---
+
+## 8. IIS Web Server
+
+Configured Internet Information Services (IIS) on YAHYA-SVRCORE.
+
+### Configuration
+
+- Installed the IIS Web Server role.
+- Configured an internal website.
+- Deployed a custom HTML page.
+- Verified IIS service operation.
+
+### Validation
+
+Tested the website from YAHYA-CL01 to verify access to the internal web service.
+
+---
+
+# Hybrid Identity Integration
+
+## 9. Microsoft Entra Cloud Sync
+
+Extended the on-premises Active Directory environment by configuring integration with Microsoft Entra ID.
+
+YAHYA-FS1 was used to host the Microsoft Entra Cloud Sync provisioning agent.
+
+### Configuration
+
+- Prepared YAHYA-FS1 for the provisioning agent.
+- Installed the Microsoft Entra provisioning agent.
+- Registered the agent with Microsoft Entra ID.
+- Configured a group Managed Service Account (gMSA).
+- Established a Microsoft Entra Cloud Sync configuration.
+- Configured password hash synchronization.
+- Reviewed synchronization prerequisites and settings.
+
+### Validation
+
+Verified the following:
+
+- Provisioning agent registration.
+- Agent connectivity.
+- Agent status in Microsoft Entra.
+- Cloud Sync configuration.
+- Synchronization prerequisites.
+
+This implementation provided practical experience with hybrid identity infrastructure and the integration of on-premises Active Directory with Microsoft Entra ID.
+
+---
+
+# Validation and Troubleshooting
+
+The environment was tested using Windows administrative tools and command-line utilities.
+
+| Tool / Command | Purpose |
+|---|---|
+| repadmin /replsummary | Check Active Directory replication health |
+| repadmin /showrepl | Inspect replication status |
+| nslookup | Test DNS name resolution |
+| ipconfig /all | Verify client network configuration |
+| gpresult /r | Verify applied Group Policy Objects |
+| Windows Server Manager | Manage server roles and features |
+| Active Directory Users and Computers | Manage domain objects |
+| DNS Manager | Inspect DNS zones and records |
+| DHCP Manager | Verify DHCP scopes and leases |
+| Microsoft Entra Admin Center | Verify Cloud Sync configuration and agent status |
+
+## Troubleshooting Experience
+
+During the implementation, several configuration and validation challenges were encountered.
+
+Troubleshooting activities included:
+
+- Investigating DNS name resolution issues.
+- Verifying DHCP configuration and client leases.
+- Checking Group Policy application.
+- Troubleshooting file share permissions.
+- Validating domain controller replication.
+- Reviewing Microsoft Entra provisioning agent prerequisites.
+
+These activities strengthened my understanding of systematic troubleshooting and infrastructure validation.
+
+---
+
+# Project Evidence
+
+The repository will contain selected screenshots demonstrating the configuration and validation of the environment.
+
+## Active Directory
+
+- Figure 1 - Active Directory Domain Configuration
+- Figure 2 - Domain Controller Configuration
+- Figure 3 - Active Directory Sites and Services
+- Figure 4 - Active Directory Replication Validation
+
+## Network Services
+
+- Figure 5 - DNS Configuration
+- Figure 6 - DNS Resolution Testing
+- Figure 7 - DHCP Scope Configuration
+- Figure 8 - DHCP Lease Validation
+
+## File Services and Group Policy
+
+- Figure 9 - File Share Permissions
+- Figure 10 - Access Control Validation
+- Figure 11 - Group Policy Software Deployment
+- Figure 12 - Network Drive Mapping
+
+## Hybrid Identity
+
+- Figure 13 - Microsoft Entra Cloud Sync Agent
+- Figure 14 - Provisioning Agent Registration
+- Figure 15 - Microsoft Entra Cloud Sync Configuration
+
+Screenshots will be organized in the `screenshots/` directory.
+
+---
+
+# Skills Demonstrated
+
+### Infrastructure Administration
+- Windows Server administration
+- Active Directory administration
+- Domain controller deployment
+- Network services configuration
+- Group Policy management
+
+### Networking & Troubleshooting
+- IPv4 configuration
+- DNS and DHCP troubleshooting
+- Client connectivity testing
+- Network service validation
+- Systematic fault isolation
+
+### Identity & Access Management
+- Active Directory user and group management
+- NTFS and share permissions
+- Microsoft Entra ID
+- Microsoft Entra Cloud Sync
+- Hybrid identity configuration
+
+### Technical Documentation
+- Infrastructure documentation
+- Configuration validation
+- Screenshot evidence
+- Troubleshooting documentation
+
+---
+
+# Lessons Learned
+
+This project strengthened my understanding of how enterprise infrastructure services interact.
+
+Deploying multiple domain controllers provided practical insight into Active Directory replication and redundancy.
+
+Configuring DNS and DHCP demonstrated the importance of reliable network services for domain-connected systems.
+
+Group Policy and shared folder administration provided experience with centralized workstation management and access control.
+
+Integrating the environment with Microsoft Entra ID introduced hybrid identity concepts and the requirements involved in connecting on-premises infrastructure with cloud identity services.
+
+The project also improved my technical troubleshooting, testing, and documentation skills.
+
+---
+
+# Future Improvements
+
+Potential future improvements include:
+
+- Expanding PowerShell automation.
+- Improving infrastructure monitoring.
+- Exploring Microsoft Intune device management.
+- Expanding hybrid identity management.
+- Implementing additional network security controls.
+- Developing a more detailed infrastructure architecture diagram.
+
+---
+
+# Author
+
+**Yahya Nassir**
+
+CCNA-Certified Network Technician
+
+Network Infrastructure | Windows Server | Hybrid Identity
+
+This repository documents a personal technical lab developed for practical learning and infrastructure administration experience.
