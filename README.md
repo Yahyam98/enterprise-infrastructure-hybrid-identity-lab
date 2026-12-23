@@ -225,14 +225,6 @@ This demonstrated practical implementation and testing of access permissions.
 Configured Group Policy Objects to manage workstation settings and user environments.
 
 ### Implemented Policies
-### Figure 11: Finance Share Access Denied
-
-![Finance Share Access Denied](screenshots/11-finance-access-denied.jpg)
-Tested NTFS permissions by attempting to access the Finance shared folder using a domain account without the required permissions.
-The access was denied, confirming that the configured permissions were working.
-
-
-
 
 - Public network drive mapping.
 - Finance network drive mapping.
