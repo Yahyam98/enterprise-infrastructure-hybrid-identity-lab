@@ -480,6 +480,34 @@ This helped me understand the basics of hybrid identity synchronization.
 
 ![Hybrid Identity Synchronization](screenshots/16-identity-sync-validation.jpg)
 
+## Certificate Services
+
+Configured Active Directory Certificate Services (AD CS) in my Windows Server lab.
+
+Issued a test certificate using the Stockholm certificate template and verified the certificate details.
+
+This helped me understand the basics of certificate issuance and management.
+
+### Figure 17: Certificate Validation
+
+![Certificate validation showing the issued test certificate](screenshots/17-ca-certificate-validation.jpg)
+
+---
+
+## IIS Web Server
+
+Installed and configured Internet Information Services (IIS) on Windows Server Core.
+
+Created a basic internal website and successfully accessed it from a Windows 11 client using the server hostname.
+
+This helped me practice basic web server configuration and connectivity testing.
+
+The website was tested over HTTP, not HTTPS.
+
+### Figure 18: IIS Website Access
+
+![IIS website accessed from a Windows 11 client](screenshots/18-iis-website-access.jpg)
+
 
 Screenshots will be organized in the `screenshots/` directory.
 
