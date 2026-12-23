@@ -1,9 +1,14 @@
-# Enterprise Infrastructure & Hybrid Identity Lab
+# Windows Server & Hybrid Identity Lab
 
 ## Project Overview
 
-This project demonstrates the design, deployment, administration, and validation of a virtualized Windows Server enterprise infrastructure integrated with Microsoft Entra ID.
+This project is part of my Network and System Administration studies at Noroff.
 
+Using VMware Workstation, I created a virtual Windows Server environment to practice Active Directory administration, DNS, DHCP, Group Policy, and file sharing.
+
+I also configured Microsoft Entra Cloud Sync to explore synchronization between on-premises Active Directory and Microsoft Entra ID.
+
+The project helped me develop my practical knowledge of Windows Server administration and hybrid identity technologies.
 The environment was developed using VMware Workstation and the AKAD.local Active Directory domain.
 
 The objective was to simulate an enterprise IT environment and gain practical experience with centralized identity management, network services, access control, Group Policy, system administration, and hybrid identity integration.
@@ -428,18 +433,53 @@ Authenticated Users were granted Modify permissions, allowing access to shared r
 
 Administrative accounts and SYSTEM retained Full Control.
 
----
+### Figure 11: Finance Share Access Denied
 
-## Additional Evidence
+Tested NTFS permissions by attempting to access the Finance shared folder using a domain account without the required permissions.
 
-The following screenshots will be added in the next stage:
+The access was denied, confirming that the configured permissions were working.
 
-- Figure 11 - Finance Share Access Denied
-- Figure 12 - Firefox Deployment via Group Policy
-- Figure 13 - Network Drive Mapping
-- Figure 14 - Microsoft Entra Cloud Sync Agent
-- Figure 15 - Microsoft Entra Cloud Sync Configuration
-- Figure 16 - Hybrid Identity Synchronization Validation
+![Finance Share Access Denied](screenshots/11-finance-access-denied.jpg)
+
+### Figure 12: Control Panel Restriction
+
+Configured a Group Policy Object (GPO) to restrict Control Panel access for domain users.
+
+This lab helped me understand how Group Policy can be used to manage user settings in an Active Directory environment.
+
+![Control Panel Restriction](screenshots/12-control-panel-restriction-gpo.jpg)
+
+### Figure 13: Network Drive Mapping
+
+Configured Group Policy to automatically map a shared network folder for domain users.
+
+This exercise demonstrated how network resources can be made available to users through Group Policy.
+
+![Network Drive Mapping](screenshots/13-network-drive-mapping.jpg)
+
+
+### Figure 14: Microsoft Entra Provisioning Agent
+
+Installed and configured the Microsoft Entra provisioning agent on a Windows Server virtual machine.
+
+This was part of my practice with connecting on-premises Active Directory to Microsoft Entra ID.
+
+![Microsoft Entra Provisioning Agent](screenshots/14-entra-provisioning-agent.jpg)
+
+### Figure 15: Microsoft Entra Cloud Sync Configuration
+
+Configured Microsoft Entra Cloud Sync in the lab environment to practice synchronizing on-premises Active Directory users with Microsoft Entra ID.
+
+![Microsoft Entra Cloud Sync](screenshots/15-entra-cloud-sync.jpg)
+
+### Figure 16: Hybrid Identity Synchronization Validation
+
+Verified that test user accounts from the on-premises Active Directory environment appeared in Microsoft Entra ID.
+
+This helped me understand the basics of hybrid identity synchronization.
+
+![Hybrid Identity Synchronization](screenshots/16-identity-sync-validation.jpg)
+
 
 Screenshots will be organized in the `screenshots/` directory.
 
@@ -475,33 +515,21 @@ Screenshots will be organized in the `screenshots/` directory.
 - Troubleshooting documentation
 
 ---
-
 # Lessons Learned
 
-This project strengthened my understanding of how enterprise infrastructure services interact.
+This project helped me develop my practical knowledge of Windows Server and Active Directory administration.
 
-Deploying multiple domain controllers provided practical insight into Active Directory replication and redundancy.
+I gained hands-on experience configuring domain controllers, managing users and groups, and understanding how Active Directory replication works.
 
-Configuring DNS and DHCP demonstrated the importance of reliable network services for domain-connected systems.
+Working with DNS and DHCP helped me understand how these services support communication between domain-connected devices.
 
-Group Policy and shared folder administration provided experience with centralized workstation management and access control.
+I also practiced using Group Policy, managing shared folders, and configuring user access permissions.
 
-Integrating the environment with Microsoft Entra ID introduced hybrid identity concepts and the requirements involved in connecting on-premises infrastructure with cloud identity services.
+Setting up Microsoft Entra Cloud Sync introduced me to hybrid identity and how on-premises Active Directory users can be synchronized with Microsoft Entra ID.
 
-The project also improved my technical troubleshooting, testing, and documentation skills.
+Overall, this project helped me improve my configuration, troubleshooting, testing, and documentation skills.
 
 ---
-
-# Future Improvements
-
-Potential future improvements include:
-
-- Expanding PowerShell automation.
-- Improving infrastructure monitoring.
-- Exploring Microsoft Intune device management.
-- Expanding hybrid identity management.
-- Implementing additional network security controls.
-- Developing a more detailed infrastructure architecture diagram.
 
 ---
 
@@ -509,8 +537,7 @@ Potential future improvements include:
 
 **Yahya Nassir**
 
-CCNA-Certified Network Technician
+CCNA-Certified Network Technician  
+Network and System Administration Student at Noroff
 
-Network Infrastructure | Windows Server | Hybrid Identity
-
-This repository documents a personal technical lab developed for practical learning and infrastructure administration experience.
+Interested in network engineering, IT infrastructure, and Windows Server technologies.
