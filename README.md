@@ -102,7 +102,6 @@ YAHYA-CL01 is used to validate domain services, network configuration, Group Pol
 
 YAHYA-FS1 hosts the Microsoft Entra Cloud Sync provisioning agent, connecting the on-premises Active Directory environment with Microsoft Entra ID.
 
-An architecture diagram will be added to illustrate the infrastructure and hybrid identity integration.
 
 ---
 
