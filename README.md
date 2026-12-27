@@ -568,4 +568,4 @@ Overall, this project helped me improve my configuration, troubleshooting, testi
 CCNA-Certified Network Technician  
 Network and System Administration Student at Noroff
 
-Interested in network engineering, IT infrastructure, and Windows Server technologies.
+Interested in network engineering, IT infrastructure.
